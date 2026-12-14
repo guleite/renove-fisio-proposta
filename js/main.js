@@ -415,14 +415,15 @@
   /* ---------------------------------------------------------
      EQUIPE — marcação a lápis
      --------------------------------------------------------- */
+  // Todos em P&B; com o mouse por cima (CSS :hover) circula e colore.
+  // Em telas de toque, tocar na foto faz o mesmo.
   const cframes = $$('.cframe');
-  const markIO = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && (isMobile() || [0, 3].includes(cframes.indexOf(e.target)))) {
-      setTimeout(() => e.target.classList.add('is-marked'), 300 + cframes.indexOf(e.target) * 120);
-      markIO.unobserve(e.target);
-    }
-  }), { threshold: .6 });
-  cframes.forEach(c => markIO.observe(c));
+  if (window.matchMedia('(hover: none)').matches) {
+    cframes.forEach(c => c.addEventListener('click', () => {
+      const on = !c.classList.contains('is-marked');
+      cframes.forEach(o => o.classList.toggle('is-marked', o === c && on));
+    }));
+  }
 
   /* ---------------------------------------------------------
      FINAL — corredores atravessando
