@@ -247,8 +247,14 @@
       const d = Math.abs(fr.left + fr.width / 2 - mid);
       if (d < bd) { bd = d; best = i; }
     });
-    frames.forEach((f, i) => f.classList.toggle('is-lit', i === best));
     stripCount.textContent = pad(best + 1);
+  }
+  // Fotos em P&B; colorem com o mouse por cima (CSS :hover). Em telas de toque, o toque faz o mesmo.
+  if (window.matchMedia('(hover: none)').matches) {
+    frames.forEach(f => f.addEventListener('click', () => {
+      const on = !f.classList.contains('is-marked');
+      frames.forEach(o => o.classList.toggle('is-marked', o === f && on));
+    }));
   }
 
   /* ---------------------------------------------------------
